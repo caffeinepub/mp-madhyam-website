@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    /* Government of India Color Scheme */
+    /* Saffron #FF9933 = oklch(0.75 0.15 55) */
+    /* Green #138808 = oklch(0.50 0.18 145) */
+    /* Blue accent #4A90E2 = oklch(0.62 0.14 240) */
+    
+    --background: 0.99 0 0; /* Crisp white */
+    --foreground: 0.20 0 0; /* Deep charcoal for text */
+    
+    --card: 1 0 0; /* Pure white cards */
+    --card-foreground: 0.20 0 0;
+    
+    --popover: 1 0 0;
+    --popover-foreground: 0.20 0 0;
+    
+    --primary: 0.75 0.15 55; /* Saffron - primary brand color */
+    --primary-foreground: 0.98 0 0; /* White text on saffron */
+    
+    --secondary: 0.50 0.18 145; /* Green - secondary accent */
+    --secondary-foreground: 0.98 0 0;
+    
+    --muted: 0.96 0.01 55; /* Very light saffron tint */
+    --muted-foreground: 0.45 0.02 55;
+    
+    --accent: 0.62 0.14 240; /* Blue accent for interactive elements */
+    --accent-foreground: 0.98 0 0;
+    
+    --destructive: 0.55 0.22 25; /* Red for errors */
+    --destructive-foreground: 0.98 0 0;
+    
+    --border: 0.90 0.01 55; /* Subtle saffron-tinted border */
+    --input: 0.92 0.01 55;
+    --ring: 0.75 0.15 55; /* Saffron focus ring */
+    
+    --chart-1: 0.75 0.15 55;
+    --chart-2: 0.50 0.18 145;
+    --chart-3: 0.62 0.14 240;
+    --chart-4: 0.70 0.12 85;
+    --chart-5: 0.55 0.16 320;
+    
+    --sidebar: 0.98 0.01 55; /* Light saffron background */
+    --sidebar-foreground: 0.20 0 0;
+    --sidebar-primary: 0.75 0.15 55;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.94 0.02 55;
+    --sidebar-accent-foreground: 0.20 0 0;
+    --sidebar-border: 0.88 0.02 55;
+    --sidebar-ring: 0.75 0.15 55;
+  }
+
+  .dark {
+    --background: 0.15 0.01 55; /* Deep saffron-tinted dark */
+    --foreground: 0.95 0 0;
+    
+    --card: 0.20 0.01 55;
+    --card-foreground: 0.95 0 0;
+    
+    --popover: 0.22 0.01 55;
+    --popover-foreground: 0.95 0 0;
+    
+    --primary: 0.80 0.16 55; /* Brighter saffron in dark mode */
+    --primary-foreground: 0.15 0.01 55;
+    
+    --secondary: 0.55 0.19 145; /* Brighter green */
+    --secondary-foreground: 0.98 0 0;
+    
+    --muted: 0.25 0.02 55;
+    --muted-foreground: 0.65 0.02 55;
+    
+    --accent: 0.68 0.15 240; /* Brighter blue */
+    --accent-foreground: 0.98 0 0;
+    
+    --destructive: 0.62 0.24 25;
+    --destructive-foreground: 0.98 0 0;
+    
+    --border: 0.30 0.02 55;
+    --input: 0.28 0.02 55;
+    --ring: 0.80 0.16 55;
+    
+    --chart-1: 0.80 0.16 55;
+    --chart-2: 0.55 0.19 145;
+    --chart-3: 0.68 0.15 240;
+    --chart-4: 0.75 0.13 85;
+    --chart-5: 0.60 0.17 320;
+    
+    --sidebar: 0.18 0.01 55;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.80 0.16 55;
+    --sidebar-primary-foreground: 0.15 0.01 55;
+    --sidebar-accent: 0.25 0.02 55;
+    --sidebar-accent-foreground: 0.95 0 0;
+    --sidebar-border: 0.30 0.02 55;
+    --sidebar-ring: 0.80 0.16 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+/* Ticker animation */
+@keyframes scroll-ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-scroll {
+  animation: scroll-ticker 30s linear infinite;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
